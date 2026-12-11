@@ -1,72 +1,40 @@
-import React, { useState } from "react";
-import { ContactWrapper, Email } from "./ContactElements";
-import { MdContentCopy } from "react-icons/md";
-import { IconButton, Tooltip } from "@mui/material";
-import Zoom from "@mui/material/Zoom";
+import React, { useState, useRef, useEffect } from "react";
+import { FiCopy, FiCheck, FiArrowUpRight } from "react-icons/fi";
+import { ContactWrapper, EmailRow, Email, CopyButton } from "./ContactElements";
 
-import ScrollAnimation from "react-animate-on-scroll";
+const EMAIL = "walliegaynor29@gmail.com";
+
 function Contact() {
-  const [showTooltip, setShowTooltip] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(null);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const copyToClipboard = () => {
-    navigator.clipboard.writeText("walliegaynor29@gmail.com");
-    setShowTooltip(true);
-    setTimeout(() => {
-      setShowTooltip(false);
-    }, 700);
+    navigator.clipboard.writeText(EMAIL).then(() => {
+      setCopied(true);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1600);
+    });
   };
 
   return (
     <ContactWrapper id="contact">
       <div className="Container">
-        <div className="SectionTitle" data-num="05" data-kicker="Contact">
-          Get In Touch
-        </div>
-        <ScrollAnimation animateIn="fadeIn" animateOnce>
-          <div className="BigCard">
-            <Email>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  columnGap: "20px",
-                  rowGap: "10px",
-                  flexWrap: "wrap",
-                  justifyContent: "center",
-                }}
-              >
-                <span>walliegaynor29@gmail.com</span>
-                <Tooltip
-                  PopperProps={{
-                    disablePortal: true,
-                  }}
-                  open={showTooltip}
-                  onClose={() => setShowTooltip(false)}
-                  title="Copied!"
-                  TransitionComponent={Zoom}
-                  disableFocusListener
-                  disableHoverListener
-                  disableTouchListener
-                  placement="bottom"
-                >
-                  <IconButton onClick={copyToClipboard}>
-                    <MdContentCopy
-                      size={25}
-                      style={{ cursor: "pointer", color: "#151418" }}
-                    />
-                  </IconButton>
-                </Tooltip>
-              </div>
-              <a
-                className="btn PrimaryBtn btn-shadow"
-                href="mailto:walliegaynor29@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Send Email
-              </a>
-            </Email>
+        <h2 className="SectionTitle">Get In Touch</h2>
+        <EmailRow>
+          <Email href={`mailto:${EMAIL}`}>{EMAIL}</Email>
+          <div className="actions">
+            <CopyButton type="button" onClick={copyToClipboard}>
+              {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+              <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+            </CopyButton>
+            <a className="btn PrimaryBtn" href={`mailto:${EMAIL}`}>
+              Send Email
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
           </div>
-        </ScrollAnimation>
+        </EmailRow>
       </div>
     </ContactWrapper>
   );

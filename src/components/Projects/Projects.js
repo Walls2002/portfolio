@@ -2,14 +2,12 @@ import React from "react";
 import ProjectCard from "./ProjectCard/ProjectCard";
 function Projects() {
   return (
-    <div className="ProjectWrapper" id="projects">
+    <section className="ProjectWrapper" id="projects">
       <div className="Container">
-        <div className="SectionTitle" data-num="01" data-kicker="Selected Work">
-          Projects
-        </div>
+        <h2 className="SectionTitle">Projects</h2>
         <ProjectCard />
       </div>
-    </div>
+    </section>
   );
 }
 

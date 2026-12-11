@@ -3,7 +3,7 @@ import { Nav, NavLink, Logo, Bars, NavMenu, NavBtn } from "./HeaderElements";
 
 const Header = ({ toggle }) => {
   return (
-    <div className="Container" style={{ padding: 0 }}>
+    <div className="Container">
       <Nav>
         <Logo>
           <img src="/logo.png" alt="Wally Gaynor logo" width={90} />
@@ -17,7 +17,7 @@ const Header = ({ toggle }) => {
             About
           </NavLink>
           <NavLink className="menu-item" to="experience">
-            Work Experience
+            Experience
           </NavLink>
           <NavLink className="menu-item" to="achievements">
             Achievements

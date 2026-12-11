@@ -15,10 +15,8 @@ export const NavLink = styled(ScrollLink)`
   position: relative;
   color: var(--ink-soft);
   display: flex;
-  font-family: "Space Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 500;
   align-items: center;
   height: 100%;
   cursor: pointer;
@@ -26,12 +24,14 @@ export const NavLink = styled(ScrollLink)`
   &::after {
     content: "";
     position: absolute;
-    bottom: 28px;
+    bottom: 30px;
     left: 0;
-    width: 0;
+    width: 100%;
     height: 1px;
     background: var(--accent);
-    transition: width 0.25s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
   }
 
   &:hover {
@@ -39,7 +39,7 @@ export const NavLink = styled(ScrollLink)`
   }
 
   &:hover::after {
-    width: 100%;
+    transform: scaleX(1);
   }
 `;
 
@@ -69,7 +69,6 @@ export const Bars = styled(FaBars)`
 export const NavMenu = styled.div`
   display: flex;
   align-items: center;
-  margin-right: -24px;
 
   .menu-item + .menu-item {
     margin-left: 1.75rem;
@@ -82,7 +81,6 @@ export const NavMenu = styled.div`
 export const NavBtn = styled.div`
   display: flex;
   align-items: center;
-  margin-right: 24px;
 
   @media screen and (max-width: 768px) {
     display: none;

@@ -19,6 +19,42 @@ export const ProjectList = [
     demo_url: "https://crm.collings.com.au/",
   },
   {
+    img: "/bolier.png",
+    title: "Boliér",
+    description:
+      "A Norwegian-language website for a home builder in Drøbak, covering new builds, extensions and renovations across Buskerud, Akershus and Oslo. It presents a house-type catalogue, a step-by-step build process with pricing, and a free site-visit booking flow.",
+    tech_stack: ["NextJs", "React", "TailwindCSS"],
+    github_url: "",
+    demo_url: "https://bolier.no/",
+  },
+  {
+    img: "/nac-playground.png",
+    title: "Nyalah & Cam's Developmental Playground",
+    description:
+      "A playful, photo-led website for a licensed child care and after-school centre in Chicago. Parents can explore classrooms, read reviews and book a visit, with a privacy-first consent gate before the Google map loads.",
+    tech_stack: ["NextJs", "React", "TailwindCSS"],
+    github_url: "",
+    demo_url: "https://nacplayground.com/",
+  },
+  {
+    img: "/cooltype-mechanical.png",
+    title: "Cool Type Mechanical Inc.",
+    description:
+      "A website for a Bronx HVAC contractor covering air conditioning, heating, refrigeration, boilers and furnaces, with service-area pages, a project gallery and click-to-call booking throughout.",
+    tech_stack: ["NextJs", "React", "CSS"],
+    github_url: "",
+    demo_url: "https://www.cooltypemechanical.com/",
+  },
+  {
+    img: "/always-something-towing.png",
+    title: "Always Something Towing",
+    description:
+      "A conversion-focused site for a 24/7 towing and roadside assistance company in New Windsor, NY. Bold typography, a rotating services showcase and a persistent call-for-a-tow action get stranded drivers to the phone fast.",
+    tech_stack: ["React", "Vite", "TailwindCSS"],
+    github_url: "",
+    demo_url: "https://www.alwaysomethingtowing.com/",
+  },
+  {
     img: "/spotless-clean.png",
     title: "Spotless Clean",
     description:
@@ -29,9 +65,9 @@ export const ProjectList = [
   },
   {
     img: "/duraglaze.png",
-    title: "Duraglaze Constructions",
+    title: "Durable Systems (Duraglaze)",
     description:
-      "A WordPress website built for an Australian dust and fume extraction company, showcasing their industrial solutions, services, and expertise with a clean layout, responsive design, and clear call-to-action for enquiries.",
+      "The WordPress website for Durable Systems, a Melbourne supplier of architectural aluminium windows, doors, cladding and planters, with product landing pages, SEO, analytics and lead tracking built and managed in-house.",
     tech_stack: ["WordPress", "Elementor", "PHP", "CSS"],
     github_url: "",
     demo_url: "https://durablesystems.com.au/",
@@ -40,7 +76,7 @@ export const ProjectList = [
     img: "/duraclad.png",
     title: "Duraclad Constructions",
     description:
-      "A WordPress website built for an Australian cladding solutions provider, showcasing product offerings and company information with a clean layout, responsive design, and clear call-to-action for quotes and enquiries",
+      "A WordPress website for Duraclad, the Durable Systems brand of aluminium window shrouds and cladding, showcasing the product range with a clean layout, responsive design, and clear calls to action for quotes and enquiries.",
     tech_stack: ["WordPress", "Elementor", "PHP", "CSS"],
     github_url: "",
     demo_url: "https://duraclad.com.au/",
@@ -111,7 +147,7 @@ export const ProjectList = [
 
 export const stackList = [
   {
-    img: "https://logo.svgcdn.com/logos/wordpress-icon.svg",
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/wordpress/wordpress-plain.svg",
     name: "WordPress",
   },
   {
@@ -135,8 +171,28 @@ export const stackList = [
     name: "ReactJS",
   },
   {
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg",
+    name: "Next.js",
+  },
+  {
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg",
+    name: "Tailwind CSS",
+  },
+  {
     img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original.svg",
     name: "VueJS",
+  },
+  {
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-plain.svg",
+    name: "Django",
+  },
+  {
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+    name: "PostgreSQL",
+  },
+  {
+    img: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg",
+    name: "MongoDB",
   },
 
   {
@@ -212,6 +268,7 @@ const techLogos = {
   html: `${DEVICON}/html5/html5-original.svg`,
   typescript: `${DEVICON}/typescript/typescript-original.svg`,
   nextjs: `${DEVICON}/nextjs/nextjs-original.svg`,
+  vite: `${DEVICON}/vitejs/vitejs-original.svg`,
   socketio: `${DEVICON}/socketio/socketio-original.svg`,
   bootstrap: `${DEVICON}/bootstrap/bootstrap-original.svg`,
   jquery: `${DEVICON}/jquery/jquery-original.svg`,

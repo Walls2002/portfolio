@@ -1,41 +1,34 @@
 import styled, { keyframes } from "styled-components";
-import { Link as LinkScroll } from "react-scroll";
+
+/* The one authored moment: the headline settles from Archivo's wide cut
+   into the semi-condensed display cut. Text stays legible throughout. */
+const settle = keyframes`
+  from {
+    font-stretch: 118%;
+    letter-spacing: 0.01em;
+  }
+  to {
+    font-stretch: var(--display-stretch);
+    letter-spacing: -0.035em;
+  }
+`;
 
 export const HeroContainer = styled.div`
-  padding-bottom: 4rem;
   padding-top: 3rem;
-  padding-right: 1.25rem;
-  padding-left: 1.25rem;
-  margin-right: auto;
-  margin-left: auto;
+  padding-bottom: 5rem;
   display: flex;
   flex-direction: column;
-
-  @media (min-width: 576px) {
-    max-width: 540px;
-  }
-  @media (min-width: 768px) {
-    max-width: 720px;
-  }
-  @media (min-width: 992px) {
-    max-width: 960px;
-  }
-  @media (min-width: 1200px) {
-    max-width: 1080px;
-  }
 `;
 
 export const Available = styled.div`
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  font-weight: 500;
   color: var(--ink-soft);
-  padding-bottom: 2.5rem;
-  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  margin-bottom: 3rem;
   border-bottom: 1px solid var(--line);
 
   span.dot {
@@ -43,7 +36,6 @@ export const Available = styled.div`
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 4px rgba(223, 79, 26, 0.15);
   }
 `;
 
@@ -55,7 +47,7 @@ export const HeroWrapper = styled.div`
 
   @media screen and (max-width: 992px) {
     flex-direction: column-reverse;
-    align-items: center;
+    align-items: flex-start;
     gap: 2.5rem;
   }
 `;
@@ -63,41 +55,36 @@ export const HeroWrapper = styled.div`
 export const HeroLeft = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-start;
   text-align: left;
   flex: 1.6;
 
   h1 {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(2.8rem, 8vw, 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.04em;
+    font-size: clamp(3.25rem, 9vw, 6rem);
+    line-height: 0.92;
+    font-weight: 800;
+    font-stretch: var(--display-stretch);
+    letter-spacing: -0.035em;
     color: var(--ink);
-    font-weight: 700;
+    animation: ${settle} 1.1s var(--ease-out) both;
   }
 
-  h5 {
-    font-family: "Space Mono", monospace;
-    font-size: clamp(1rem, 2.4vw, 1.4rem);
-    color: var(--accent);
-    margin-top: 1.25rem;
-    margin-bottom: 1.5rem;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+  p.role {
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    font-weight: 600;
+    font-stretch: 90%;
+    line-height: 1.3;
+    color: var(--accent-ink);
+    margin-top: 1.5rem;
+    margin-bottom: 1.25rem;
+    max-width: 30ch;
   }
 
   p {
-    font-size: 1.05rem;
+    font-size: 1.075rem;
     line-height: 1.7;
     color: var(--ink-soft);
-    max-width: 44ch;
-  }
-
-  @media screen and (max-width: 992px) {
-    h5 {
-      min-height: 4rem;
-    }
+    max-width: 46ch;
   }
 `;
 
@@ -106,56 +93,9 @@ export const HeroRight = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-`;
 
-/* Editorial spec strip — full width under the hero */
-export const Spec = styled.dl`
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  width: 100%;
-  margin-top: 3.5rem;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
-
-  @media screen and (max-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-`;
-
-export const SpecRow = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  padding: 1.1rem 1.25rem;
-  border-left: 1px solid var(--line);
-
-  &:first-of-type {
-    border-left: none;
-  }
-
-  @media screen and (max-width: 768px) {
-    &:nth-of-type(odd) {
-      border-left: none;
-    }
-    &:nth-of-type(n + 3) {
-      border-top: 1px solid var(--line);
-    }
-  }
-
-  dt {
-    font-family: "Space Mono", monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  dd {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin: 0;
+  @media screen and (max-width: 992px) {
+    justify-content: flex-start;
   }
 `;
 
@@ -164,55 +104,6 @@ export const Image = styled.img`
   width: auto;
 
   @media screen and (max-width: 992px) {
-    height: 240px;
-  }
-`;
-
-const ScrollAnimation = keyframes`
-  0%,
-  20%,
-  50%,
-  80%,
-  100% {
-    transform: translateY(0);
-  }
-  40% {
-    transform: translateY(-12px);
-  }
-  60% {
-    transform: translateY(-6px);
-  }
-`;
-
-export const ScrollDown = styled(LinkScroll)`
-  display: flex;
-  justify-content: flex-start;
-  cursor: pointer;
-  margin-top: 4rem;
-
-  animation: ${ScrollAnimation} 2.4s ease-in-out 0s infinite;
-  @media screen and (max-width: 992px) {
-    justify-content: center;
-  }
-`;
-
-export const ScrollLink = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: "Space Mono", monospace;
-  font-size: 0.8rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink);
-
-  &::before {
-    content: "↓";
-    font-size: 1rem;
-    color: var(--accent);
-  }
-
-  img {
-    display: none;
+    height: 200px;
   }
 `;

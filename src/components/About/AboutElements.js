@@ -1,43 +1,34 @@
 import styled from "@emotion/styled";
 
-export const ContactWrapper = styled.div`
-  margin-top: 5rem;
+export const AboutWrapper = styled.section`
+  margin-top: 6rem;
 `;
 
-export const Image = styled.img`
-  max-width: 140px;
-  width: 100%;
-  height: auto;
-  margin: 0 auto;
+export const Technologies = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 `;
 
-export const Technologies = styled.div`
+export const Tech = styled.li`
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-right: auto;
-  margin-left: auto;
-  margin-bottom: -2rem;
-`;
-
-export const Tech = styled.div`
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  max-width: 100px;
-  min-width: 100px;
-  margin-bottom: 2rem;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 `;
 
 export const TechImg = styled.img`
-  height: 40px;
-  width: 40px;
-  padding-bottom: 5px;
+  height: 22px;
+  width: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
 `;
 
-export const TechName = styled.div`
-  font-family: "Space Mono", monospace;
-  font-size: 12px;
-  letter-spacing: 0.03em;
-  color: var(--ink-soft);
+export const TechName = styled.span`
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
 `;

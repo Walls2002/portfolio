@@ -42,10 +42,10 @@ export const NavMenu = styled.div`
 export const NavLink = styled(ScrollLink)`
   color: var(--paper);
   cursor: pointer;
-  font-family: "Space Mono", monospace;
-  font-size: 1.3rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 2rem;
+  font-weight: 700;
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.01em;
 
   &:hover {
     color: var(--accent);
@@ -104,8 +104,8 @@ function Dropdown({ isOpen, toggle }) {
         <a
           className="btn PrimaryBtn"
           style={{
-            background: "var(--accent)",
-            borderColor: "var(--accent)",
+            background: "var(--accent-ink)",
+            borderColor: "var(--accent-ink)",
             color: "#fff",
           }}
           href="https://drive.google.com/file/d/1gWQNfVxt3AatntBce0waDwL_HIZwPeQv/view?usp=sharing"

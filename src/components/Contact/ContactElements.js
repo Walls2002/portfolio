@@ -1,33 +1,56 @@
 import styled from "@emotion/styled";
 
-export const ContactWrapper = styled.div`
-  margin: 5rem 0;
+export const ContactWrapper = styled.section`
+  margin: 6rem 0 0;
 `;
 
-export const Email = styled.div`
+export const EmailRow = styled.div`
   display: flex;
   align-items: center;
-  flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-between;
   flex-wrap: wrap;
-  row-gap: 1rem;
+  gap: 1.5rem 2rem;
 
-  span {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 1.1rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: var(--ink);
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
   }
+`;
 
-  @media (min-width: 576px) {
-    span {
-      font-size: 1.4rem;
-    }
+export const Email = styled.a`
+  font-size: clamp(1.35rem, 4vw, 2.5rem);
+  font-weight: 700;
+  font-stretch: var(--display-stretch);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    color: var(--accent-ink);
   }
-  @media (min-width: 992px) {
-    span {
-      font-size: 1.75rem;
-    }
+`;
+
+export const CopyButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--ink);
   }
 `;

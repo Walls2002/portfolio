@@ -5,15 +5,15 @@ const FooterSection = styled.footer`
   border-top: 1px solid var(--line);
   background: var(--paper);
   padding: 4rem 0 2.5rem;
-  margin-top: 5rem;
+  margin-top: 6rem;
 `;
 
 const Wordmark = styled.div`
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: clamp(2.5rem, 11vw, 7rem);
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  font-size: clamp(3rem, 12vw, 6rem);
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   color: var(--ink);
   margin-bottom: 2.5rem;
 `;
@@ -27,14 +27,16 @@ const MetaRow = styled.div`
   padding-top: 1.75rem;
   border-top: 1px solid var(--line);
 
-  font-family: "Space Mono", monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
   color: var(--ink-soft);
 
+  a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
   a:hover {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
 
   .links {
@@ -49,7 +51,7 @@ function Footer() {
       <div className="Container">
         <Wordmark>Let&rsquo;s build.</Wordmark>
         <MetaRow>
-          <span>© 2026 Wally Gaynor — Quezon City, PH</span>
+          <span>© 2026 Wally Gaynor · Quezon City, PH</span>
           <div className="links">
             <a
               href="https://github.com/Walls2002"

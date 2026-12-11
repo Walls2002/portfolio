@@ -1,124 +1,115 @@
 import styled from "@emotion/styled";
 
-export const ExperienceWrapper = styled.div`
-  margin-top: 5rem;
+export const ExperienceWrapper = styled.section`
+  margin-top: 6rem;
 `;
 
-export const ExperienceContainer = styled.div`
+export const ExperienceList = styled.ol`
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-bottom: 2rem;
 `;
 
-export const ExperienceCard = styled.div`
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 2.25rem;
-  transition: border-color 0.3s ease;
+/* Ledger row: dates and place on the left, the work on the right */
+export const Entry = styled.li`
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--line);
 
-  &:hover {
-    border-color: var(--line-strong);
+  &:first-of-type {
+    border-top: none;
+    padding-top: 0.5rem;
   }
 
   @media screen and (max-width: 768px) {
-    padding: 1.5rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 2rem 0;
   }
 `;
 
-export const CompanyInfo = styled.div`
+export const EntryMeta = styled.div`
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1rem;
-  flex-wrap: wrap;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.45rem;
+
+  @media screen and (max-width: 768px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding-top: 0;
+  }
 `;
 
-export const CompanyDetails = styled.div`
-  flex: 1;
+export const Duration = styled.span`
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+`;
+
+export const Location = styled.span`
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+`;
+
+export const EntryBody = styled.div`
+  max-width: 68ch;
 `;
 
 export const CompanyName = styled.h3`
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  font-stretch: var(--display-stretch);
   letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--ink);
-  margin-bottom: 0.25rem;
 `;
 
-export const JobTitle = styled.h4`
+export const JobTitle = styled.p`
   font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  margin-top: 0.3rem;
 `;
 
-export const Location = styled.p`
-  font-size: 0.9rem;
-  color: var(--ink-soft);
-  margin-bottom: 0.5rem;
-`;
-
-export const Duration = styled.div`
-  background: transparent;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  padding: 0.4rem 0.9rem;
-  border-radius: 2px;
-  font-family: "Space Mono", monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  align-self: flex-start;
-`;
-
-export const Description = styled.div`
+export const Description = styled.p`
   color: var(--ink-soft);
   line-height: 1.7;
-  margin-bottom: 1.5rem;
-
-  p {
-    margin-bottom: 1rem;
-  }
+  margin-top: 1rem;
 `;
 
 export const Achievements = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin-bottom: 1.5rem;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
 `;
 
 export const Achievement = styled.li`
   position: relative;
-  padding-left: 1.5rem;
-  margin-bottom: 0.75rem;
-  color: #333;
+  padding-left: 1.4rem;
+  color: var(--ink);
   line-height: 1.6;
 
-  &:before {
-    content: "▸";
+  &::before {
+    content: "";
     position: absolute;
     left: 0;
-    color: rgb(57, 134, 250);
-    font-weight: bold;
+    top: 0.8em;
+    width: 0.65rem;
+    height: 1px;
+    background: var(--accent);
   }
 `;
 
-export const TechStack = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-`;
-
-export const TechTag = styled.span`
-  background: rgba(57, 134, 250, 0.1);
-  color: rgb(57, 134, 250);
-  padding: 0.3rem 0.8rem;
-  border-radius: 15px;
-  font-size: 0.8rem;
-  font-weight: 500;
+export const TechStack = styled.p`
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
 `;
